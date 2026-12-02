@@ -1,3 +1,5 @@
+using System.Formats.Asn1;
+
 public class Node
 {
     public int Data { get; set; }
@@ -11,7 +13,9 @@ public class Node
 
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        if (value == Data)
+            return; //ignore duplicates
+
 
         if (value < Data)
         {
@@ -33,13 +37,24 @@ public class Node
 
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        if (value == Data)
+            return true;
+        if (value < Data)
+        {
+            return Left is not null && Left.Contains(value);
+        }
+        else
+        {
+            return Right is not null && Right.Contains(value);
+        }
     }
 
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        int leftHeight = Left?.GetHeight() ?? 0;
+        int rightHeight = Right?.GetHeight() ?? 0;
+
+
+        return 1 + Math.Max(leftHeight, rightHeight); // Replace this line with the correct return statement(s)
     }
 }
